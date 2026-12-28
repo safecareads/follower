@@ -262,12 +262,11 @@ src="https://www.facebook.com/tr?id=2287378818333997&ev=PageView&noscript=1"
             </div>
 
             <div class="field">
-              <label for="customerName">৩. আপনার নাম</label>
-              <input id="customerName" name="customerName" type="text" placeholder="আপনার পূর্ণ নাম" maxlength="80" required>
+             
             </div>
 
             <div class="field">
-              <label for="phone">৪. মোবাইল নাম্বার</label>
+              <label for="phone">৩.আপনার মোবাইল নাম্বার (যেকোনো প্রয়োজনে যোগাযোগ এর জন্য)</label>
               <input id="phone" name="phone" type="tel" inputmode="numeric" placeholder="01XXXXXXXXX" pattern="01[0-9]{9}" required>
             </div>
 
@@ -277,41 +276,27 @@ src="https://www.facebook.com/tr?id=2287378818333997&ev=PageView&noscript=1"
             </div>
 
             <div class="payment">
-              <h3>৫. Payment করুন</h3>
-              <p>নিচের প্রদত্ত নাম্বারে টাকা পাঠান। টাকা পাঠানো সম্পন্ন হলে Transaction ID ও Sender number প্রদান করুন।</p>
+              <h3>৪. Payment করুন</h3>
+              <p>নিচের প্রদত্ত নাম্বারে টাকা পাঠান। টাকা পাঠানোর পরে প্রাপ্ত Transaction ID ৫ নং ঘরে বসান, সিস্টেম যাচাই করে পেমেণ্ট পেলে সঙ্গে সঙ্গে Payment Verified দেখাবে।</p>
               <img class="qr" src="assets/payment-qr.jpg" alt="Payment QR code">
-              <div class="notice">Payment করার পর আপনার Sender Number ও Transaction ID দিন। System এ Transaction ID Matching হলে সঙ্গে সঙ্গে Payment Verified দেখাবে।</div>
             </div>
 
             <div class="field">
-              <label for="paymentMethod">৬. Payment Method</label>
-              <select id="paymentMethod" name="paymentMethod" required>
-                <option value="">একটি নির্বাচন করুন</option>
-                <option value="bKash">bKash Personal</option>
-                <option value="Nagad">Nagad Personal</option>
-              </select>
             </div>
 
             <div class="field">
-              <label for="paymentSenderNumber">৭. যে নাম্বার থেকে টাকা পাঠাবেন</label>
-              <input id="paymentSenderNumber" name="paymentSenderNumber" type="tel" inputmode="numeric" placeholder="01XXXXXXXXX" pattern="01[0-9]{9}" required>
-              <small style="color:#617474">যে bKash/Nagad নাম্বার থেকে payment করবেন, সেই নাম্বারটি দিন।</small>
+              
             </div>
 
             <div class="field">
-              <label for="transactionId">৮. Transaction ID</label>
+              <label for="transactionId">৫. Transaction ID</label>
               <input id="transactionId" name="transactionId" type="text" placeholder="যেমন: ABC123XYZ" maxlength="40" required>
               <div id="txnCheck" style="margin-top:10px;padding:10px 12px;border-radius:10px;background:#f3f5f7;border:1px solid #d8dde3;color:#667085;font-weight:600;display:none"></div>
               <small style="color:#617474">Payment করার পর SMS-এ যে TrxID/TxnID পাবেন সেটি দিন। Transaction ID ঘর থেকে বের হলেই system SMS-এর সাথে মিলিয়ে দেখবে।</small>
             </div>
 
             <div class="field">
-              <label>৯. Payment Screenshot <span style="font-weight:500;color:#617474">(ঐচ্ছিক)</span></label>
-              <label class="file-label" for="screenshot">
-                📎 Screenshot নির্বাচন করুন
-                <input id="screenshot" type="file" accept="image/*">
-                <div class="file-name" id="fileName">Screenshot দিতে পারেন, তবে auto verification-এর জন্য এটি বাধ্যতামূলক নয়।</div>
-              </label>
+              
             </div>
 
             <div class="terms">
