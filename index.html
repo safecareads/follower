@@ -602,10 +602,10 @@ src="https://www.facebook.com/tr?id=2287378818333997&ev=PageView&noscript=1"
       const payload={
         packageFollowers:Number(p.value),amount:Number(p.dataset.price),
         pageUrl:document.getElementById('pageUrl').value.trim(),
-        customerName:document.getElementById('customerName').value.trim(),
+        customerName:(document.getElementById('customerName')?.value || '').trim(),
         phone:document.getElementById('phone').value.trim(),
-        paymentMethod:methodInput.value,
-        paymentSenderNumber:senderInput.value.trim(),
+        paymentMethod:methodInput?.value || '',
+        paymentSenderNumber:(senderInput?.value || '').trim(),
         transactionId:transactionIdInput.value.trim(),
         clientOrderId:clientOrderId,
         source:'Safe Care Landing Page'
@@ -684,19 +684,21 @@ src="https://www.facebook.com/tr?id=2287378818333997&ev=PageView&noscript=1"
     },{once:true});
 
     // AddPaymentInfo: visitor selects bKash/Nagad.
-    methodInput.addEventListener('change',()=>{
-      if(!methodInput.value || metaPaymentInfoSent) return;
-      metaPaymentInfoSent = true;
-      const p = selectedPackage();
-      metaTrack('AddPaymentInfo',{
-        content_name:'Facebook Follower Order',
-        content_category:'Follower Service',
-        content_type:'product',
-        content_ids:p ? [String(p.value)] : [],
-        value:p ? Number(p.dataset.price || 0) : 0,
-        currency:'BDT'
+    if(methodInput){
+      methodInput.addEventListener('change',()=>{
+        if(!methodInput.value || metaPaymentInfoSent) return;
+        metaPaymentInfoSent = true;
+        const p = selectedPackage();
+        metaTrack('AddPaymentInfo',{
+          content_name:'Facebook Follower Order',
+          content_category:'Follower Service',
+          content_type:'product',
+          content_ids:p ? [String(p.value)] : [],
+          value:p ? Number(p.dataset.price || 0) : 0,
+          currency:'BDT'
+        });
       });
-    });
+    }
 
     // Purchase: ONLY when the existing page shows the actual confirmed-order
     // message. No order/payment code is changed here.
