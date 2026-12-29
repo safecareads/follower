@@ -145,7 +145,16 @@ src="https://www.facebook.com/tr?id=2287378818333997&ev=PageView&noscript=1"
     }
     @media(max-width:560px){
       .nav-cta{display:none}.hero{padding-top:38px}.stats{grid-template-columns:1fr}
-      .package-grid{grid-template-columns:1fr}.form-card,.side-card,.proof-card,.package-image-card{padding:20px}
+      /* Mobile: show follower packages side-by-side in a compact two-column grid */
+      .package-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+      .pkg label{height:100%;padding:9px 8px;border-radius:11px}
+      .pkg label strong{font-size:13px;line-height:1.35;overflow-wrap:anywhere}
+      .pkg label span{font-size:12px;line-height:1.45}
+      .pkg label span b{font-size:15px!important}
+      .pkg label span del{font-size:11px}
+      .pkg label .offer-timer{font-size:11px}
+      .pkg label span div{white-space:normal!important;display:flex!important;flex-wrap:wrap;gap:2px!important;font-size:10px;line-height:1.35}
+      .form-card,.side-card,.proof-card,.package-image-card{padding:20px}
       section{padding:46px 0}
     }
   </style>
@@ -258,8 +267,6 @@ src="https://www.facebook.com/tr?id=2287378818333997&ev=PageView&noscript=1"
                 <div class="pkg"><input type="radio" id="p10000" name="package" value="10000" data-price="495"><label for="p10000"><strong>১০ হাজার 🌍 গ্লোবাল follower</strong><span>৳ ৪৯৫ </span></label></div>
                 <div class="pkg"><input type="radio" id="p20000" name="package" value="20000" data-price="950"><label for="p20000"><strong>২০ হাজার 🌍 গ্লোবাল follower</strong><span>৳ ৯৫০</span></label></div>
                 <div class="pkg"><input type="radio" id="p50000" name="package" value="50000" data-price="2150"><label for="p50000"><strong>৫০ হাজার 🌍 গ্লোবাল follower</strong><span>৳ ২,১৫০</span></label></div>
-                <br>
-                <br>
                 <div class="pkg"><input type="radio" id="p129" name="package" value="1000" data-price="245"><label for="p129"><strong>১ হাজার 🇧🇩 বাংলাদেশী follower</strong><span>৳ ২৪৫</span></label></div>
                 <div class="pkg"><input type="radio" id="p1150" name="package" value="5000" data-price="720"><label for="p1150"><strong>৫ হাজার 🇧🇩 বাংলাদেশী follower</strong>
                   <span>
@@ -310,7 +317,7 @@ src="https://www.facebook.com/tr?id=2287378818333997&ev=PageView&noscript=1"
             </div>
 
             <div class="field">
-              <label for="transactionId">৫. Transaction ID</label>
+              <label for="transactionId">৮. Transaction ID</label>
               <input id="transactionId" name="transactionId" type="text" placeholder="যেমন: ABC123XYZ" maxlength="40" required>
               <div id="txnCheck" style="margin-top:10px;padding:10px 12px;border-radius:10px;background:#f3f5f7;border:1px solid #d8dde3;color:#667085;font-weight:600;display:none"></div>
               <small style="color:#617474">Payment করার পর SMS-এ যে TrxID/TxnID পাবেন সেটি দিন। Transaction ID ঘর থেকে বের হলেই system SMS-এর সাথে মিলিয়ে দেখবে।</small>
