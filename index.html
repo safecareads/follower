@@ -167,7 +167,7 @@ src="https://www.facebook.com/tr?id=2287378818333997&ev=PageView&noscript=1"
         <div>
           <div class="eyebrow">✓ সহজ অর্ডার • দ্রুত ডেলিভারি • Auto Verification</div>
           <h1>আপনার Facebook Page/Profile-এ <span>Follower</span> বাড়ান</h1>
-          <p>আপনার প্রয়োজন অনুযায়ী follower package বেছে নিন, payment করুন, Transaction ID এবং screenshot submit করুন— এরপরে দৃশ্যমান ফলাফল দেখুন আপনার আইডি বা পেজে।</p>
+          <p>আপনার প্রয়োজন অনুযায়ী follower package বেছে নিন, payment করুন এবং Transaction ID submit করুন— এরপরে দৃশ্যমান ফলাফল দেখুন আপনার আইডি বা পেজে।</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#order">Follower নিন — Order করুন</a>
             <a class="btn btn-soft" href="#proof">আগের কাজ দেখুন</a>
@@ -243,8 +243,6 @@ src="https://www.facebook.com/tr?id=2287378818333997&ev=PageView&noscript=1"
             <!-- Honeypot anti-spam -->
             <input type="text" name="website" id="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0">
             <input type="hidden" name="payload" id="payload">
-            <input type="hidden" name="screenshotBase64" id="screenshotBase64">
-            <input type="hidden" name="screenshotName" id="screenshotName">
 
             <div class="field">
               <label>১. কত follower নিতে চান?</label>
@@ -318,17 +316,8 @@ src="https://www.facebook.com/tr?id=2287378818333997&ev=PageView&noscript=1"
               <small style="color:#617474">Payment করার পর SMS-এ যে TrxID/TxnID পাবেন সেটি দিন। Transaction ID ঘর থেকে বের হলেই system SMS-এর সাথে মিলিয়ে দেখবে।</small>
             </div>
 
-            <div class="field">
-              <label>৯. Payment Screenshot <span style="font-weight:500;color:#617474">(ঐচ্ছিক)</span></label>
-              <label class="file-label" for="screenshot">
-                📎 Screenshot নির্বাচন করুন
-                <input id="screenshot" type="file" accept="image/*">
-                <div class="file-name" id="fileName">Screenshot দিতে পারেন, তবে auto verification-এর জন্য এটি বাধ্যতামূলক নয়।</div>
-              </label>
-            </div>
-
             <div class="terms">
-              অর্ডার submit করলে আপনি সম্মত হচ্ছেন যে payment screenshot ও order information manual verification-এর জন্য সংরক্ষণ করা হতে পারে।
+              অর্ডার submit করলে আপনি সম্মত হচ্ছেন যে order information verification-এর জন্য সংরক্ষণ করা হতে পারে।
             </div>
 
             <button id="submitBtn" class="btn btn-primary" type="submit" style="width:100%">অর্ডার Submit করুন →</button>
@@ -388,10 +377,6 @@ src="https://www.facebook.com/tr?id=2287378818333997&ev=PageView&noscript=1"
     const prices = {1000:39,10000:350,20000:650,50000:1550,100000:2950};
     const form = document.getElementById('orderForm');
     const amount = document.getElementById('totalAmount');
-    const screenshot = document.getElementById('screenshot');
-    const fileName = document.getElementById('fileName');
-    const base64Input = document.getElementById('screenshotBase64');
-    const nameInput = document.getElementById('screenshotName');
     const submitBtn = document.getElementById('submitBtn');
     const success = document.getElementById('success');
     const frame = document.getElementById('submitFrame');
@@ -407,44 +392,6 @@ src="https://www.facebook.com/tr?id=2287378818333997&ev=PageView&noscript=1"
     }
     document.querySelectorAll('input[name="package"]').forEach(x => x.addEventListener('change', updateAmount));
     updateAmount();
-
-    // Resize screenshot before submission to keep the request small and fast.
-    screenshot.addEventListener('change', async () => {
-      const file = screenshot.files[0];
-      if(!file){ fileName.textContent='কোনো file নির্বাচন করা হয়নি'; return; }
-      fileName.textContent = file.name + ' — প্রস্তুত হচ্ছে...';
-      try{
-        const dataUrl = await compressImage(file, 1100, 0.68);
-        base64Input.value = dataUrl;
-        nameInput.value = file.name.replace(/[^\w.\- ]/g,'_');
-        fileName.textContent = file.name + ' ✓';
-      }catch(e){
-        fileName.textContent = 'File প্রস্তুত করা যায়নি। অন্য image চেষ্টা করুন।';
-        base64Input.value = '';
-      }
-    });
-
-    function compressImage(file, maxSide, quality){
-      return new Promise((resolve,reject)=>{
-        const reader = new FileReader();
-        reader.onload = () => {
-          const img = new Image();
-          img.onload = () => {
-            const scale = Math.min(1, maxSide / Math.max(img.width,img.height));
-            const c = document.createElement('canvas');
-            c.width = Math.max(1, Math.round(img.width*scale));
-            c.height = Math.max(1, Math.round(img.height*scale));
-            const ctx = c.getContext('2d');
-            ctx.drawImage(img,0,0,c.width,c.height);
-            resolve(c.toDataURL('image/jpeg', quality));
-          };
-          img.onerror = reject;
-          img.src = reader.result;
-        };
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
-      });
-    }
 
     const transactionIdInput = document.getElementById('transactionId');
     const senderInput = document.getElementById('paymentSenderNumber');
