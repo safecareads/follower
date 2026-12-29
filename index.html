@@ -211,31 +211,10 @@ src="https://www.facebook.com/tr?id=2287378818333997&ev=PageView&noscript=1"
     <section id="order">
       <div class="container">
         <div class="section-head">
-          <div class="sheet-link">
-          <a href="https://safecareads.github.io/follower/order-tracking.html">📊 Live Order Tracking - আগে দেখুন, তারপরে আস্থা হলে অর্ডার করুন ↗</a>
-          </div>          
-          </div>
-          
-          <!-- YouTube Shorts tutorial video: added without changing existing sections -->
-          <div style="width:min(360px,100%);margin:24px auto 30px;text-align:center;">
-          <h4 style="margin:0 0 12px;color:#063d3b;font-family:'Hind Siliguri',sans-serif;">🎬 অর্ডার করার নিয়ম ও সার্ভিস সম্পর্কে জানতে ভিডিওটি একবার দেখুন</h4>
-          <div style="position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:18px;background:#000;box-shadow:0 12px 30px rgba(6,61,59,.12);">
-          <iframe
-          src="https://player.cloudinary.com/embed/?cloud_name=bh7e28hl&public_id=FDownload.App_AQOKczjEuYEtj73a1nfXuElBUTJDVyQV5p-OqKJszwyLjTn8s6rfy2-vClv_j_u_kohrHHUdxZw212Lmb5MQTTNLVVmXrBa93H2eMsIGABT-iQ_720p__HD&profile=cld-adaptive-stream"
-          title="Safe Care video tutorial"
-          style="position:absolute;inset:0;width:100%;height:100%;border:0;"
-          loading="lazy"
-          allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
-          allowfullscreen
-          frameborder="0">
-          </iframe>
-          </div>
-          </div>
-          
-          
-          <div class="section-head">
-          <div class="kicker">Step-by-step Order (আগে ৯টি ধাপে অর্ডার করতে হত যা এখন মাত্র ৫ ধাপে আনা হয়েছে।)</div>
-          </div>
+          <div class="kicker">Step-by-step Order</div>
+          <h2>আপনার follower package নির্বাচন করুন</h2>
+          <p>ফর্মটি পূরণ করুন → সঠিক amount payment করুন → Transaction ID দিন → System এ Transaction ID Matching হলে সঙ্গে সঙ্গে Payment Verified দেখাবে।</p>
+        </div>
 
         <div class="order-wrap">
           <form id="orderForm" class="form-card" action="https://script.google.com/macros/s/AKfycbzvGgDL3IuOLbyndxntfGDNRsjctteGS_IrSd2nL9VfxieebW1AC8G_enjhEyck4RxlAw/exec" method="POST" target="submitFrame">
@@ -283,11 +262,12 @@ src="https://www.facebook.com/tr?id=2287378818333997&ev=PageView&noscript=1"
             </div>
 
             <div class="field">
-             
+              <label for="customerName">৩. আপনার নাম</label>
+              <input id="customerName" name="customerName" type="text" placeholder="আপনার পূর্ণ নাম" maxlength="80" required>
             </div>
 
             <div class="field">
-              <label for="phone">৩.আপনার মোবাইল নাম্বার (যেকোনো প্রয়োজনে যোগাযোগ এর জন্য)</label>
+              <label for="phone">৪. মোবাইল নাম্বার</label>
               <input id="phone" name="phone" type="tel" inputmode="numeric" placeholder="01XXXXXXXXX" pattern="01[0-9]{9}" required>
             </div>
 
@@ -297,31 +277,45 @@ src="https://www.facebook.com/tr?id=2287378818333997&ev=PageView&noscript=1"
             </div>
 
             <div class="payment">
-              <h3>৪. Payment করুন</h3>
-              <p>নিচের প্রদত্ত নাম্বারে টাকা পাঠান। টাকা পাঠানোর পরে প্রাপ্ত Transaction ID ৫ নং ঘরে বসান, সিস্টেম যাচাই করে পেমেণ্ট পেলে সঙ্গে সঙ্গে Payment Verified দেখাবে।</p>
+              <h3>৫. Payment করুন</h3>
+              <p>নিচের প্রদত্ত নাম্বারে টাকা পাঠান। টাকা পাঠানো সম্পন্ন হলে Transaction ID ও Sender number প্রদান করুন।</p>
               <img class="qr" src="assets/payment-qr.jpg" alt="Payment QR code">
+              <div class="notice">Payment করার পর আপনার Sender Number ও Transaction ID দিন। System এ Transaction ID Matching হলে সঙ্গে সঙ্গে Payment Verified দেখাবে।</div>
             </div>
 
             <div class="field">
+              <label for="paymentMethod">৬. Payment Method</label>
+              <select id="paymentMethod" name="paymentMethod" required>
+                <option value="">একটি নির্বাচন করুন</option>
+                <option value="bKash">bKash Personal</option>
+                <option value="Nagad">Nagad Personal</option>
+              </select>
             </div>
 
             <div class="field">
-              
+              <label for="paymentSenderNumber">৭. যে নাম্বার থেকে টাকা পাঠাবেন</label>
+              <input id="paymentSenderNumber" name="paymentSenderNumber" type="tel" inputmode="numeric" placeholder="01XXXXXXXXX" pattern="01[0-9]{9}" required>
+              <small style="color:#617474">যে bKash/Nagad নাম্বার থেকে payment করবেন, সেই নাম্বারটি দিন।</small>
             </div>
 
             <div class="field">
-              <label for="transactionId">৫. Transaction ID</label>
+              <label for="transactionId">৮. Transaction ID</label>
               <input id="transactionId" name="transactionId" type="text" placeholder="যেমন: ABC123XYZ" maxlength="40" required>
               <div id="txnCheck" style="margin-top:10px;padding:10px 12px;border-radius:10px;background:#f3f5f7;border:1px solid #d8dde3;color:#667085;font-weight:600;display:none"></div>
-              <small style="color:#617474">Payment করার পর SMS বা অ্যাপে প্রাপ্ত TrxID/TxnID কপি করে সেটি দিন। Transaction ID দিয়ে ঘর থেকে বের হলেই system অটো Verify করে দেখবে।</small>
+              <small style="color:#617474">Payment করার পর SMS-এ যে TrxID/TxnID পাবেন সেটি দিন। Transaction ID ঘর থেকে বের হলেই system SMS-এর সাথে মিলিয়ে দেখবে।</small>
             </div>
 
             <div class="field">
-              
+              <label>৯. Payment Screenshot <span style="font-weight:500;color:#617474">(ঐচ্ছিক)</span></label>
+              <label class="file-label" for="screenshot">
+                📎 Screenshot নির্বাচন করুন
+                <input id="screenshot" type="file" accept="image/*">
+                <div class="file-name" id="fileName">Screenshot দিতে পারেন, তবে auto verification-এর জন্য এটি বাধ্যতামূলক নয়।</div>
+              </label>
             </div>
 
             <div class="terms">
-              অর্ডার submit করলে আপনি সম্মত হচ্ছেন যে order information manual verification-এর জন্য সংরক্ষণ করা হতে পারে।
+              অর্ডার submit করলে আপনি সম্মত হচ্ছেন যে payment screenshot ও order information manual verification-এর জন্য সংরক্ষণ করা হতে পারে।
             </div>
 
             <button id="submitBtn" class="btn btn-primary" type="submit" style="width:100%">অর্ডার Submit করুন →</button>
