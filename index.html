@@ -292,10 +292,7 @@ src="https://www.facebook.com/tr?id=2287378818333997&ev=PageView&noscript=1"
               
             </div>
 
-            <div class="field">
-              <label for="phone">৩. আপনার মোবাইল নাম্বার (যেকোনো প্রয়োজনে যোগাযোগ করার জন্য)</label>
-              <input id="phone" name="phone" type="tel" inputmode="numeric" placeholder="01XXXXXXXXX" pattern="01[0-9]{9}" required>
-            </div>
+
 
             <div class="amount">
               <span>মোট Payable Amount</span>
@@ -303,7 +300,7 @@ src="https://www.facebook.com/tr?id=2287378818333997&ev=PageView&noscript=1"
             </div>
 
             <div class="payment">
-              <h3>৪. Payment করুন</h3>
+              <h3>৩. Payment করুন</h3>
               <p>নিচের প্রদত্ত নাম্বারে টাকা পাঠান। টাকা পাঠানো হলে প্রাপ্ত Transaction ID ৫ নং ঘরে প্রদান করুন। System অটোমেটিক যাচাই করে দেখবে টাকা এসেছে কি না। টাকা আসলে সঙ্গে সঙ্গে Payment Verified দেখাবে।</p>
               <img class="qr" src="assets/payment-qr.jpg" alt="Payment QR code">
             </div>
@@ -317,10 +314,15 @@ src="https://www.facebook.com/tr?id=2287378818333997&ev=PageView&noscript=1"
             </div>
 
             <div class="field">
-              <label for="transactionId">৫. Transaction ID</label>
+              <label for="transactionId">৪. Transaction ID</label>
               <input id="transactionId" name="transactionId" type="text" placeholder="যেমন: ABC123XYZ" maxlength="40" required>
               <div id="txnCheck" style="margin-top:10px;padding:10px 12px;border-radius:10px;background:#f3f5f7;border:1px solid #d8dde3;color:#667085;font-weight:600;display:none"></div>
               <small style="color:#617474">Payment করার পর SMS-এ যে TrxID/TxnID পাবেন সেটি দিন। Transaction ID ঘর থেকে বের হলেই system SMS-এর সাথে মিলিয়ে দেখবে।</small>
+            </div>
+            
+            <div class="field">
+              <label for="phone">৫. আপনার মোবাইল নাম্বার (যেকোনো প্রয়োজনে যোগাযোগ করার জন্য)</label>
+              <input id="phone" name="phone" type="tel" inputmode="numeric" placeholder="01XXXXXXXXX" pattern="01[0-9]{9}" required>
             </div>
 
             <div class="terms">
