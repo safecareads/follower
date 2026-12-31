@@ -164,6 +164,12 @@ function formatFollowers(n){
 }
 function formatAmount(n){return '৳ '+Number(n||0).toLocaleString('en-US');}
 
+// Public order list: hide the final two digits of every phone number.
+function maskPhone(value){
+  const phone=String(value==null?'':value);
+  return phone.replace(/(\d)(\d)(?!.*\d)/,'$1**') || '—';
+}
+
 function renderOrders(orders,highlightId){
   currentOrders=Array.isArray(orders)?orders:[];
   totalBadge.textContent='Total Orders: '+currentOrders.length;
@@ -175,7 +181,7 @@ function renderOrders(orders,highlightId){
 
   let html='<table><thead><tr>'+
     '<th>Date / Time</th><th>Order ID</th><th>Customer Name</th><th>Mobile</th>'+
-    '<th>Page / Profile</th><th>Followers</th><th>Payment</th><th>Status</th>'+
+    '<th>Page / Profile</th><th>Followers</th><th>Payment</th><th>Status</th><th>Note</th>'+ 
     '</tr></thead><tbody>';
 
   currentOrders.forEach(function(o){
@@ -188,11 +194,12 @@ function renderOrders(orders,highlightId){
       '<td>'+esc(o.timestamp||'—')+'</td>'+
       '<td class="order-id">'+esc(o.orderId||'—')+'</td>'+
       '<td class="name">'+esc(o.customerName||'—')+'</td>'+
-      '<td class="phone">'+esc(o.phone||'—')+'</td>'+
+      '<td class="phone">'+esc(maskPhone(o.phone))+'</td>'+
       '<td>'+(page?'<a class="page-link" href="'+esc(page)+'" target="_blank" rel="noopener noreferrer" title="'+esc(page)+'">'+esc(page)+'</a>':'—')+'</td>'+
       '<td class="followers">'+esc(formatFollowers(o.followers))+'</td>'+
       '<td class="amount">'+esc(formatAmount(o.amount))+'</td>'+
       '<td><span class="status-pill '+(done?'done':'progress')+'">'+(done?'✅ Completed':'🟢 In Progress')+'</span></td>'+
+      '<td>'+esc(o.note||o.notes||o.remarks||'—')+'</td>'+
       '</tr>';
   });
 
